@@ -1,13 +1,27 @@
-# Práctica RNA-seq: STAR + Salmon
+# Práctica RNA-seq: Cuantificación de Expresión Génica
 
-Pipeline de análisis RNA-seq para *Saccharomyces cerevisiae*.
+Pipeline de análisis RNA-seq para *Saccharomyces cerevisiae* comparando tres métodos de cuantificación.
+
+## Métodos incluidos
+
+| Herramienta | Tipo | Descripción |
+|-------------|------|-------------|
+| **STAR** + featureCounts | Alineamiento | Alinea reads al genoma y cuenta sobre anotación GTF |
+| **Salmon** | Pseudoalineamiento | Cuantifica directamente sobre el transcriptoma |
+| **Kallisto** | Pseudoalineamiento | Similar a Salmon, genera archivos para sleuth |
+
+## Objetivo didáctico
+
+Comparar las diferencias entre:
+- **Alineamiento tradicional** (STAR): Más lento, genera BAM visualizable, detecta splicing
+- **Pseudoalineamiento** (Salmon/Kallisto): Más rápido, solo cuantificación, ideal para DE
 
 ## Documentación
 
 | Documento | Descripción |
 |-----------|-------------|
-| **[GUIA_PRACTICA.md](GUIA_PRACTICA.md)** | Ejercicio guiado paso a paso con explicaciones y preguntas |
-| [INSTALACION.md](INSTALACION.md) | Instrucciones de instalación del software |
+| **[GUIA_PRACTICA.md](GUIA_PRACTICA.md)** | Ejercicio guiado paso a paso |
+| [INSTALACION.md](INSTALACION.md) | Instalación del software (Linux, Mac, Windows) |
 
 ## Inicio Rápido
 
@@ -15,28 +29,34 @@ Pipeline de análisis RNA-seq para *Saccharomyces cerevisiae*.
 # 1. Instalar software (ver INSTALACION.md)
 mamba activate rnaseq
 
-# 2. Seguir la guía práctica
-# Abrir GUIA_PRACTICA.md y seguir los pasos
+# 2. Ejecutar pipeline completo
+bash scripts/run_full_pipeline.sh
+
+# O paso a paso:
+bash scripts/01_download_reference.sh   # Genoma y anotaciones
+bash scripts/02_download_sra.sh         # Datos RNA-seq
+bash scripts/03_fastqc.sh               # Control de calidad
+bash scripts/04_star_pipeline.sh        # STAR (alineamiento)
+bash scripts/05_salmon_pipeline.sh      # Salmon (pseudoalineamiento)
+bash scripts/06_featurecounts.sh        # Conteos desde BAM
+bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 ```
 
 ## Estructura
 
 ```
 rnaseq_practice/
-├── GUIA_PRACTICA.md    # ← EMPEZAR AQUÍ
-├── INSTALACION.md      # Guía de instalación
-├── SESION_ESTADO.md    # Estado actual del proyecto
-├── scripts/            # Scripts del pipeline (01-07)
-├── raw_data/           # Datos FASTQ
-├── reference/          # Genoma y anotaciones
-├── fastqc/             # Control de calidad
+├── scripts/            # Pipeline (01-07)
+├── raw_data/           # FASTQ (se descargan)
+├── reference/          # Genoma y GTF (se descargan)
+├── fastqc/             # Informes de calidad
 ├── star_index/         # Índice STAR
-├── star_output/        # Resultados STAR (BAM)
+├── star_output/        # BAM y conteos STAR
 ├── salmon_index/       # Índice Salmon
-├── salmon_output/      # Resultados Salmon
+├── salmon_output/      # Cuantificación Salmon (quant.sf)
 ├── kallisto_index/     # Índice Kallisto
-├── kallisto_output/    # Resultados Kallisto
-└── counts/             # Matriz de conteos (featureCounts)
+├── kallisto_output/    # Cuantificación Kallisto (abundance.tsv)
+└── counts/             # Matriz featureCounts
 ```
 
 ## Requisitos
@@ -44,10 +64,18 @@ rnaseq_practice/
 - 8 GB RAM mínimo
 - 10 GB espacio en disco
 - **Linux**, **macOS** o **Windows** (via WSL2)
-- Conexión a internet (para descargar datos)
+- Conexión a internet
 
-## Notas
+## Resultados esperados
 
-- **Salmon/Kallisto**: Funcionan en todos los sistemas sin problemas
-- **STAR**: Funciona en Linux/WSL. En Mac puede requerir versión específica (ver INSTALACION.md)
-- **Windows**: Requiere instalar WSL2 primero (instrucciones en INSTALACION.md)
+| Muestra | Reads | STAR | Salmon | Kallisto |
+|---------|-------|------|--------|----------|
+| SRR453566 | 5.7M | 88% | 81% | 77% |
+| SRR453567 | 7.6M | 88% | 81% | 78% |
+
+> STAR tiene mayor tasa porque alinea al genoma completo (incluye regiones no anotadas).
+> Salmon y Kallisto solo mapean al transcriptoma conocido.
+
+## Licencia
+
+Material educativo para el Máster en Bioinformática.

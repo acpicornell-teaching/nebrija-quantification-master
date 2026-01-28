@@ -77,12 +77,13 @@ En el Explorador de Windows, escribe en la barra de direcciones:
 | Herramienta | Descripción |
 |-------------|-------------|
 | FastQC | Control de calidad de reads |
-| STAR | Alineamiento al genoma |
-| Salmon | Pseudoalineamiento y cuantificación |
+| STAR | Alineamiento al genoma (genera BAM) |
+| Salmon | Pseudoalineamiento al transcriptoma |
+| Kallisto | Pseudoalineamiento al transcriptoma |
 | samtools | Manipulación de archivos BAM |
+| Subread | featureCounts (cuantificación desde BAM) |
 | SRA Toolkit | Descarga de datos de NCBI |
-| Subread | featureCounts (cuantificación) |
-| MultiQC | Informes agregados (opcional) |
+| MultiQC | Informes agregados |
 
 ---
 
@@ -155,16 +156,16 @@ mamba activate rnaseq
 ```bash
 STAR --version
 salmon --version
+kallisto version
 fastqc --version
-samtools --version
 ```
 
 Deberías ver (versiones aproximadas):
 ```
-Linux:  STAR 2.7.11b | Mac: STAR 2.7.9a
+STAR 2.7.11b (Linux/WSL) o 2.7.9a (Mac)
 salmon 1.10.x
+kallisto 0.51.x
 FastQC v0.12.x
-samtools 1.2x
 ```
 
 ---
@@ -243,7 +244,8 @@ mamba activate rnaseq
 echo "=== Verificando instalación ==="
 STAR --version
 salmon --version
+kallisto version
 fastqc --version
-samtools --version | head -1
-echo "=== Fin ==="
+featureCounts -v
+echo "=== Todo instalado correctamente ==="
 ```

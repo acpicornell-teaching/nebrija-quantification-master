@@ -1,5 +1,5 @@
 # Práctica Guiada: Análisis de RNA-seq
-## Alineamiento con STAR y Cuantificación con Salmon
+## Cuantificación con STAR, Salmon y Kallisto
 
 **Organismo:** *Saccharomyces cerevisiae* (levadura)
 **Duración estimada:** 2-3 horas
@@ -11,11 +11,12 @@
 
 Al finalizar esta práctica serás capaz de:
 
-1. Comprender la diferencia entre **alineamiento tradicional** (STAR) y **pseudoalineamiento** (Salmon)
+1. Comprender la diferencia entre **alineamiento tradicional** (STAR) y **pseudoalineamiento** (Salmon, Kallisto)
 2. Realizar control de calidad de datos de secuenciación con FastQC
-3. Ejecutar un pipeline de cuantificación de expresión génica
+3. Ejecutar un pipeline de cuantificación de expresión génica con tres herramientas
 4. Interpretar los resultados y métricas de calidad
 5. Comparar las ventajas y limitaciones de cada enfoque
+6. Decidir qué herramienta usar según el caso de uso
 
 ---
 
@@ -29,21 +30,23 @@ RNA-seq (RNA sequencing) es una técnica que permite cuantificar y caracterizar 
 Muestra → Extracción RNA → Fragmentación → Síntesis cDNA → Secuenciación → Análisis
 ```
 
-### Dos enfoques para cuantificar expresión
+### Tres herramientas para cuantificar expresión
 
-| Característica | STAR (Alineamiento) | Salmon (Pseudoalineamiento) |
-|----------------|---------------------|------------------------------|
-| **Qué hace** | Alinea cada read al genoma base por base | Determina probabilísticamente de qué transcrito proviene cada read |
-| **Referencia** | Genoma + Anotación GTF | Transcriptoma (cDNA) |
-| **Salida** | Archivo BAM (visualizable) | Solo cuantificación |
-| **Velocidad** | ~30 min por muestra | ~3-5 min por muestra |
-| **Memoria** | Alta (32GB para humano) | Baja (8GB para humano) |
-| **Detecta** | Variantes, splicing alternativo | Solo expresión |
+| Característica | STAR (Alineamiento) | Salmon | Kallisto |
+|----------------|---------------------|--------|----------|
+| **Tipo** | Alineamiento tradicional | Pseudoalineamiento | Pseudoalineamiento |
+| **Qué hace** | Alinea cada read al genoma | Asigna reads a transcritos | Asigna reads a transcritos |
+| **Referencia** | Genoma + GTF | Transcriptoma | Transcriptoma |
+| **Salida** | BAM + conteos | quant.sf (TPM, counts) | abundance.tsv (TPM, counts) |
+| **Velocidad** | Lento (~30 min/muestra) | Rápido (~3 min/muestra) | Rápido (~3 min/muestra) |
+| **Memoria** | Alta (32GB humano) | Baja (8GB humano) | Baja (8GB humano) |
+| **Detecta** | Variantes, splicing | Solo expresión | Solo expresión |
 
 ### ¿Cuándo usar cada uno?
 
-- **STAR**: Cuando necesitas visualizar alineamientos, detectar variantes, o analizar splicing alternativo
-- **Salmon**: Cuando solo necesitas cuantificación de expresión (la mayoría de análisis de expresión diferencial)
+- **STAR**: Visualizar alineamientos (IGV), detectar variantes, analizar splicing alternativo
+- **Salmon**: Cuantificación rápida, corrección de sesgos GC, integración con tximport/DESeq2
+- **Kallisto**: Similar a Salmon, genera archivos HDF5 para sleuth (herramienta DE del mismo lab)
 
 ---
 
@@ -77,15 +80,17 @@ ls -la
 Deberías ver:
 ```
 rnaseq_practice/
-├── scripts/        # Scripts del pipeline
-├── raw_data/       # Datos de secuenciación (FASTQ)
-├── reference/      # Genoma y anotaciones
-├── fastqc/         # Resultados de control de calidad
-├── star_index/     # Índice de STAR
-├── star_output/    # Resultados de STAR
-├── salmon_index/   # Índice de Salmon
-├── salmon_output/  # Resultados de Salmon
-└── counts/         # Matriz de conteos
+├── scripts/          # Scripts del pipeline (01-07)
+├── raw_data/         # Datos de secuenciación (FASTQ)
+├── reference/        # Genoma y anotaciones
+├── fastqc/           # Control de calidad (FastQC/MultiQC)
+├── star_index/       # Índice de STAR
+├── star_output/      # Resultados STAR (BAM, conteos)
+├── salmon_index/     # Índice de Salmon
+├── salmon_output/    # Resultados Salmon (quant.sf)
+├── kallisto_index/   # Índice de Kallisto
+├── kallisto_output/  # Resultados Kallisto (abundance.tsv)
+└── counts/           # Matriz featureCounts
 ```
 
 ---
