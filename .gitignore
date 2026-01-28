@@ -1,0 +1,47 @@
+# ===========================================
+# Datos crudos (descargar con scripts)
+# ===========================================
+raw_data/
+
+# ===========================================
+# Archivos de referencia (descargar con scripts)
+# ===========================================
+reference/
+
+# ===========================================
+# Índices (se regeneran con los scripts)
+# ===========================================
+star_index/
+salmon_index/
+kallisto_index/
+
+# ===========================================
+# Outputs (se regeneran con los scripts)
+# ===========================================
+star_output/
+salmon_output/
+kallisto_output/
+counts/
+fastqc/
+
+# ===========================================
+# Archivos de sistema
+# ===========================================
+.DS_Store
+._*
+Thumbs.db
+.Rhistory
+
+# ===========================================
+# Archivos temporales
+# ===========================================
+*.tmp
+*~
+*.log
+*.swp
+*.swo
+
+# ===========================================
+# Configuración local
+# ===========================================
+.claude/
