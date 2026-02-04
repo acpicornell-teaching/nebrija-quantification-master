@@ -67,7 +67,7 @@ quantification/
 
 | Muestra | Reads | STAR | Salmon | Kallisto |
 |---------|-------|------|--------|----------|
-| SRR453566 | 5.7M | 88% | 81% | 77% |
+| SRR453566 | 5.7M | 88% | 80% | 77% |
 | SRR453567 | 7.6M | 88% | 81% | 78% |
 
 > STAR tiene mayor tasa porque alinea al genoma completo (incluye regiones no anotadas).
