@@ -29,34 +29,31 @@ Comparar las diferencias entre:
 # 1. Instalar software (ver INSTALACION.md)
 mamba activate rnaseq
 
-# 2. Ejecutar pipeline completo
-bash scripts/run_full_pipeline.sh
-
-# O paso a paso:
+# 2. Ejecutar paso a paso:
 bash scripts/01_download_reference.sh   # Genoma y anotaciones
 bash scripts/02_download_sra.sh         # Datos RNA-seq
 bash scripts/03_fastqc.sh               # Control de calidad
 bash scripts/04_star_pipeline.sh        # STAR (alineamiento)
-bash scripts/05_salmon_pipeline.sh      # Salmon (pseudoalineamiento)
-bash scripts/06_featurecounts.sh        # Conteos desde BAM
+bash scripts/05_featurecounts.sh        # Conteos desde BAM de STAR
+bash scripts/06_salmon_pipeline.sh      # Salmon (pseudoalineamiento)
 bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 ```
 
 ## Estructura
 
 ```
-rnaseq_practice/
+quantification/
 ├── scripts/            # Pipeline (01-07)
 ├── raw_data/           # FASTQ (se descargan)
 ├── reference/          # Genoma y GTF (se descargan)
 ├── fastqc/             # Informes de calidad
 ├── star_index/         # Índice STAR
 ├── star_output/        # BAM y conteos STAR
+├── counts/             # Matriz featureCounts
 ├── salmon_index/       # Índice Salmon
 ├── salmon_output/      # Cuantificación Salmon (quant.sf)
 ├── kallisto_index/     # Índice Kallisto
-├── kallisto_output/    # Cuantificación Kallisto (abundance.tsv)
-└── counts/             # Matriz featureCounts
+└── kallisto_output/    # Cuantificación Kallisto (abundance.tsv)
 ```
 
 ## Requisitos

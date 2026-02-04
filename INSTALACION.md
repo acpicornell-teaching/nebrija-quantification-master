@@ -188,6 +188,19 @@ mamba deactivate
 
 ## Problemas comunes
 
+### "mamba activate" no funciona / Shell not initialized
+
+Si ves el error `Shell not initialized` o `can't modify the parent shell`:
+
+```bash
+# Solución temporal (hay que hacerlo cada vez)
+eval "$(mamba shell hook --shell bash)"
+
+# Solución permanente
+mamba shell init --shell bash --root-prefix=~/miniforge3
+# Cierra y abre una nueva terminal
+```
+
 ### "command not found: mamba"
 
 Cierra y abre una nueva terminal después del paso 3.

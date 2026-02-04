@@ -57,29 +57,42 @@ Muestra → Extracción RNA → Fragmentación → Síntesis cDNA → Secuenciac
 Sigue las instrucciones en `INSTALACION.md`. Resumen:
 
 ```bash
-# Descargar e instalar Miniforge
-curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Darwin-arm64.sh"
+# Descargar e instalar Miniforge (ver INSTALACION.md para tu sistema)
+# Linux/WSL: Miniforge3-Linux-x86_64.sh
+# Mac Intel: Miniforge3-Darwin-x86_64.sh
+# Mac ARM:   Miniforge3-Darwin-arm64.sh
+curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-*.sh -b
-~/miniforge3/bin/conda init zsh  # o bash en Linux
+~/miniforge3/bin/conda init bash  # o zsh en Mac
 
 # Reiniciar terminal, luego:
 mamba create -n rnaseq -c bioconda -c conda-forge \
-    fastqc star salmon samtools sra-tools subread multiqc -y
+    fastqc star salmon kallisto samtools sra-tools subread multiqc -y
 
 # Activar entorno
 mamba activate rnaseq
 ```
 
-### 2.2 Estructura del proyecto
+### 2.2 Crear y preparar el proyecto
 
 ```bash
-cd rnaseq_practice
+# Crear la carpeta del proyecto
+mkdir -p quantification
+cd quantification
+
+# Crear la estructura de directorios
+mkdir -p raw_data reference fastqc \
+         star_index star_output \
+         salmon_index salmon_output \
+         kallisto_index kallisto_output \
+         counts
+
 ls -la
 ```
 
-Deberías ver:
+Al final de la práctica tendrás:
 ```
-rnaseq_practice/
+quantification/
 ├── scripts/          # Scripts del pipeline (01-07)
 ├── raw_data/         # Datos de secuenciación (FASTQ)
 ├── reference/        # Genoma y anotaciones
@@ -103,7 +116,7 @@ El genoma de referencia y las anotaciones provienen de Ensembl (Release 112).
 
 ```bash
 mamba activate rnaseq
-cd rnaseq_practice
+cd quantification
 
 # Ejecutar script de descarga
 bash scripts/01_download_reference.sh
@@ -162,10 +175,16 @@ bash scripts/03_fastqc.sh
 Abre los informes HTML generados:
 
 ```bash
-# En Mac
+# Linux
+xdg-open fastqc/*.html
+
+# Mac
 open fastqc/*.html
 
-# O lista los archivos
+# WSL (abre en navegador de Windows)
+explorer.exe fastqc/
+
+# O lista los archivos y abre manualmente
 ls fastqc/*.html
 ```
 
@@ -198,7 +217,7 @@ Salmon necesita un índice del transcriptoma (no del genoma).
 
 ```bash
 # Ver el comando que se ejecutará
-head -30 scripts/05_salmon_pipeline.sh
+head -30 scripts/06_salmon_pipeline.sh
 
 # Ejecutar solo la indexación
 salmon index \
@@ -449,11 +468,11 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -t'	' -k5 -nr | head -
 
 4. **¿Qué ventaja tiene Kallisto sobre Salmon (o viceversa)?**
 
-3. **¿Qué información se "pierde" al usar pseudoalineamiento?**
+5. **¿Qué información se "pierde" al usar pseudoalineamiento?**
 
 ---
 
-## Parte 8: Ejercicio Final
+## Parte 9: Ejercicio Final
 
 ### Escenario
 
