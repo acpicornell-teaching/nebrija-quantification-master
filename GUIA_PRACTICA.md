@@ -439,12 +439,27 @@ cat kallisto_output/SRR453566/run_info.json | grep "n_pseudoaligned"
 ### 8.2 Comparar top genes expresados
 
 ```bash
-echo "=== Salmon TOP 5 ==="
-tail -n +2 salmon_output/SRR453566/quant.sf | sort -t'	' -k4 -nr | head -5
+echo "=== STAR TOP 10 (conteos crudos) ==="
+tail -n +5 star_output/SRR453566_ReadsPerGene.out.tab | sort -k2 -nr | head -10
 
-echo "=== Kallisto TOP 5 ==="
-tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -t'	' -k5 -nr | head -5
+echo "=== Salmon TOP 10 (TPM) ==="
+tail -n +2 salmon_output/SRR453566/quant.sf | sort -k4 -nr | head -10
+
+echo "=== Kallisto TOP 10 (TPM) ==="
+tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 ```
+
+**Resultados esperados:**
+
+| Rank | STAR (conteos) | Salmon (TPM) | Kallisto (TPM) |
+|------|----------------|--------------|----------------|
+| 1 | YGR192C (TDH3) - 75,596 | YDR524C-B - 37,278 | YDR524C-B - 34,017 |
+| 2 | YLR044C (PDC1) - 59,247 | YJL189W (RPL39) - 35,956 | YLR287C-A - 14,648 |
+| 3 | YKL060C (FBA1) - 55,850 | YFR032C-A - 32,600 | YPR036W-A - 12,292 |
+| 4 | YHR174W (ENO2) - 49,479 | YLR287C-A - 25,688 | YGR192C (TDH3) - 10,778 |
+| 5 | YGL008C (PMA1) - 47,019 | YOR182C (RPS30B) - 19,157 | YLR110C (CCW12) - 9,577 |
+
+**📝 Ejercicio:** ¿Por qué los resultados son tan diferentes entre STAR y Salmon/Kallisto?
 
 ### 8.3 Tabla comparativa
 
@@ -469,45 +484,6 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -t'	' -k5 -nr | head -
 4. **¿Qué ventaja tiene Kallisto sobre Salmon (o viceversa)?**
 
 5. **¿Qué información se "pierde" al usar pseudoalineamiento?**
-
----
-
-## Parte 9: Ejercicio Final
-
-### Escenario
-
-Tienes dos condiciones experimentales (los dos archivos SRR que analizaste representan condiciones diferentes). Tu objetivo es identificar genes candidatos para estudios posteriores.
-
-### Tareas
-
-1. **Identifica los 5 transcritos más expresados en cada muestra**
-
-```bash
-# Muestra 1
-echo "=== SRR453566 ===" && \
-sort -t$'\t' -k4 -nr salmon_output/SRR453566/quant.sf | head -6
-
-# Muestra 2
-echo "=== SRR453567 ===" && \
-sort -t$'\t' -k4 -nr salmon_output/SRR453567/quant.sf | head -6
-```
-
-2. **Busca información sobre estos genes** en [SGD (Saccharomyces Genome Database)](https://www.yeastgenome.org/)
-
-3. **Escribe un breve párrafo** (3-5 oraciones) describiendo:
-   - ¿Qué tipo de genes son los más expresados?
-   - ¿Tiene sentido biológico? ¿Por qué?
-
----
-
-## Entregables
-
-Al finalizar la práctica, deberías tener:
-
-1. ✅ Informes de FastQC revisados
-2. ✅ Resultados de Salmon en `salmon_output/`
-3. ✅ Respuestas a las preguntas de cada ejercicio
-4. ✅ Párrafo del ejercicio final
 
 ---
 
