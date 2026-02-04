@@ -14,10 +14,13 @@ set -e
 BASEDIR="$(dirname "$0")/.."
 RAWDIR="${BASEDIR}/raw_data"
 
-# URLs de ENA (mas rapido que SRA)
-declare -A URLS
-URLS["SRR453566"]="ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR453/SRR453566/SRR453566_1.fastq.gz"
-URLS["SRR453567"]="ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR453/SRR453567/SRR453567_1.fastq.gz"
+# Muestras y URLs de ENA (mas rapido que SRA)
+# Compatible con Bash 3.2 (macOS default)
+SAMPLES=("SRR453566" "SRR453567")
+URLS=(
+    "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR453/SRR453566/SRR453566_1.fastq.gz"
+    "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR453/SRR453567/SRR453567_1.fastq.gz"
+)
 
 echo "========================================"
 echo "Descargando datos de RNA-seq desde ENA"
@@ -27,7 +30,10 @@ echo "========================================"
 cd "${BASEDIR}"
 mkdir -p "${RAWDIR}"
 
-for SAMPLE in "${!URLS[@]}"; do
+for i in "${!SAMPLES[@]}"; do
+    SAMPLE="${SAMPLES[$i]}"
+    URL="${URLS[$i]}"
+
     echo ""
     echo "----------------------------------------"
     echo "Descargando: ${SAMPLE}"
@@ -42,8 +48,8 @@ for SAMPLE in "${!URLS[@]}"; do
     fi
 
     # Descargar con curl
-    echo "URL: ${URLS[$SAMPLE]}"
-    curl -L -o "${OUTFILE}" "${URLS[$SAMPLE]}"
+    echo "URL: ${URL}"
+    curl -L -o "${OUTFILE}" "${URL}"
 
     echo "Completado: ${SAMPLE}"
 done
