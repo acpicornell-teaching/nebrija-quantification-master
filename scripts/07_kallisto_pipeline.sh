@@ -103,7 +103,6 @@ echo ""
 
 for SAMPLE in ${SAMPLES}; do
     if [ -f "${OUTDIR}/${SAMPLE}/abundance.tsv" ]; then
-        MAPPED=$(grep -c "." "${OUTDIR}/${SAMPLE}/abundance.tsv" 2>/dev/null || echo "0")
         echo "${SAMPLE}: $(cat ${OUTDIR}/${SAMPLE}/run_info.json | grep -o '"n_pseudoaligned": [0-9]*' | grep -o '[0-9]*') reads pseudoalineados"
     fi
 done
