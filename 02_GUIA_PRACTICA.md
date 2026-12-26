@@ -141,7 +141,9 @@ Usaremos datos reales de RNA-seq de *S. cerevisiae* del repositorio ENA.
 bash scripts/02_download_sra.sh
 ```
 
-> ⏱️ **Nota:** La descarga puede tardar 5-10 minutos (~500MB total)
+> ⏱️ **Nota:** La descarga puede tardar 5-10 minutos (~570 MB en total). El script comprueba que cada
+> archivo ha llegado completo y termina con `Descarga completada!`. Si se corta o da error, vuelve a
+> ejecutarlo: continúa donde se quedó.
 
 **📝 Ejercicio 2:** Examina los datos descargados:
 
@@ -512,8 +514,10 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 mamba activate rnaseq  # ¿Activaste el entorno?
 ```
 
-### La descarga de datos es muy lenta
-Los servidores de ENA/SRA pueden estar saturados. Intenta más tarde o pide los datos al profesor.
+### La descarga de datos es muy lenta o se corta
+Los servidores de ENA pueden estar saturados. Vuelve a ejecutar `bash scripts/02_download_sra.sh`: no empieza
+de cero, continúa donde se quedó y comprueba que los archivos están completos. Si sigue fallando, inténtalo
+más tarde o pide los datos al profesor.
 
 ### Salmon da 0% mapping rate
 Verifica que los datos sean de RNA-seq y del organismo correcto (no 16S rRNA, no metagenómica).
