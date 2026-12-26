@@ -22,6 +22,7 @@ Comparar las diferencias entre:
 |-----------|-------------|
 | **[GUIA_PRACTICA.md](GUIA_PRACTICA.md)** | Ejercicio guiado paso a paso |
 | [INSTALACION.md](INSTALACION.md) | Instalación del software (Linux, Mac, Windows) |
+| SOLUCIONES.md | Respuestas de los ejercicios. Está cifrado (git-crypt): se reparte después de la entrega |
 
 ## Inicio Rápido
 
