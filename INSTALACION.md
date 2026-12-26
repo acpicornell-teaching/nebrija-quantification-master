@@ -5,7 +5,7 @@
 | Sistema | Soporte |
 |---------|---------|
 | **Linux** | Nativo |
-| **macOS** | Nativo (Intel y Apple Silicon) |
+| **macOS** | Nativo (Apple Silicon: M1 o posterior) |
 | **Windows** | Via WSL2 (Ubuntu) |
 
 ---
@@ -97,11 +97,6 @@ Mamba es un gestor de paquetes rápido para bioinformática.
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh"
 ```
 
-**Mac (Intel):**
-```bash
-curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Darwin-x86_64.sh"
-```
-
 **Mac (Apple Silicon - M1/M2/M3/M4):**
 ```bash
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Darwin-arm64.sh"
@@ -149,11 +144,6 @@ mamba create -n rnaseq --file locks/conda-linux-64.lock -y
 **Mac (Apple Silicon - M1/M2/M3/M4):**
 ```bash
 mamba create -n rnaseq --file locks/conda-osx-arm64.lock -y
-```
-
-**Mac (Intel):**
-```bash
-mamba create -n rnaseq --file locks/conda-osx-64.lock -y
 ```
 
 > Las herramientas y sus versiones están en `environment.yml`. Cada fichero de `locks/`

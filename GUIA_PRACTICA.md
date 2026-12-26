@@ -71,7 +71,6 @@ Sigue las instrucciones en `INSTALACION.md`. Resumen:
 ```bash
 # Descargar e instalar Miniforge (ver INSTALACION.md para tu sistema)
 # Linux/WSL: Miniforge3-Linux-x86_64.sh
-# Mac Intel: Miniforge3-Darwin-x86_64.sh
 # Mac ARM:   Miniforge3-Darwin-arm64.sh
 curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
 bash Miniforge3-*.sh -b
@@ -82,7 +81,7 @@ git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.
 cd nebrija-quantification-master
 
 # Crear el entorno con el fichero de tu plataforma:
-# Linux/WSL: conda-linux-64.lock   Mac ARM: conda-osx-arm64.lock   Mac Intel: conda-osx-64.lock
+# Linux/WSL: conda-linux-64.lock   Mac: conda-osx-arm64.lock
 mamba create -n rnaseq --file locks/conda-linux-64.lock -y
 
 # Activar entorno
