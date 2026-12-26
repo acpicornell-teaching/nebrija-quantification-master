@@ -127,30 +127,50 @@ bash Miniforge3-*.sh -b
 
 > **IMPORTANTE:** Cierra la terminal y abre una nueva para que los cambios surtan efecto.
 
-### Paso 4: Crear el entorno
-
-El mismo comando sirve en Linux, Windows (WSL) y Mac (Intel y Apple Silicon):
+### Paso 4: Descargar la práctica
 
 ```bash
-mamba create -n rnaseq -c bioconda -c conda-forge \
-    fastqc=0.12.1 star=2.7.11b salmon=1.10.3 kallisto=0.51.1 subread=2.1.1 \
-    samtools multiqc -y
+git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
+cd nebrija-quantification-master
 ```
 
-> Las versiones están fijadas para que tus resultados coincidan con los de la guía.
-> En Mac con Apple Silicon (M1/M2/M3/M4) todos los programas se instalan nativos:
-> no hace falta Rosetta ni `CONDA_SUBDIR=osx-64`.
+> En Mac, la primera vez que uses `git` el sistema te ofrecerá instalar las
+> herramientas de línea de comandos: acepta y repite el comando.
+
+### Paso 5: Crear el entorno
+
+Desde la carpeta de la práctica, con el fichero de tu plataforma:
+
+**Linux / Windows (WSL):**
+```bash
+mamba create -n rnaseq --file locks/conda-linux-64.lock -y
+```
+
+**Mac (Apple Silicon - M1/M2/M3/M4):**
+```bash
+mamba create -n rnaseq --file locks/conda-osx-arm64.lock -y
+```
+
+**Mac (Intel):**
+```bash
+mamba create -n rnaseq --file locks/conda-osx-64.lock -y
+```
+
+> Las herramientas y sus versiones están en `environment.yml`. Cada fichero de `locks/`
+> fija además la versión exacta de todas sus dependencias, así tu entorno es idéntico al
+> que se usó para escribir la guía y tus resultados coinciden con los suyos.
+> En Apple Silicon todos los programas son nativos: no hace falta Rosetta.
 
 > **¿Creaste el entorno con una versión anterior de esta guía?** Bórralo con
 > `mamba env remove -n rnaseq` y créalo de nuevo con el comando de arriba.
 
-### Paso 5: Activar el entorno
+### Paso 6: Activar el entorno
 
 ```bash
 mamba activate rnaseq
 ```
 
-### Paso 6: Verificar instalación
+### Paso 7: Verificar instalación
 
 ```bash
 STAR --version
@@ -163,9 +183,9 @@ featureCounts -v
 Deberías ver:
 ```
 2.7.11b
-salmon 1.10.3
-kallisto, version 0.51.1
-FastQC v0.12.1
+salmon 2.14.0
+kallisto, version 0.52.0
+FastQC v0.13.0
 featureCounts v2.1.1
 ```
 
@@ -208,7 +228,7 @@ Cierra y abre una nueva terminal después del paso 3.
 
 ### Las versiones no coinciden con las de la guía
 
-El entorno se creó con otro comando. Bórralo y créalo de nuevo siguiendo el paso 4:
+El entorno se creó con otro comando. Bórralo y créalo de nuevo siguiendo el paso 5:
 
 ```bash
 mamba deactivate
@@ -241,11 +261,7 @@ WSL usa el disco C: por defecto. Para mover a otro disco, consulta la [documenta
 
 ```bash
 mamba activate rnaseq
-echo "=== Verificando instalación ==="
-STAR --version
-salmon --version
-kallisto version
-fastqc --version
-featureCounts -v
-echo "=== Todo instalado correctamente ==="
+bash tools/check_env.sh
 ```
+
+Comprueba que cada herramienta responde con la versión de `environment.yml`: una línea `ok` por herramienta.

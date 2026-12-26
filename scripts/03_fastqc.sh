@@ -36,7 +36,7 @@ fi
 # Ejecutar FastQC
 echo ""
 echo "Ejecutando FastQC con ${THREADS} threads..."
-fastqc -o "${QCDIR}/" -t ${THREADS} "${RAWDIR}"/*.fastq.gz
+fastqc --outdir "${QCDIR}/" -t ${THREADS} "${RAWDIR}"/*.fastq.gz
 
 echo ""
 echo "========================================"

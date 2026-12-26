@@ -100,7 +100,6 @@ for SAMPLE in ${SAMPLES}; do
         -l A \
         -r "${READ1}" \
         -o "${OUTDIR}/${SAMPLE}" \
-        --validateMappings \
         -p ${THREADS}
 
     echo "Completado: ${SAMPLE}"
@@ -139,14 +138,14 @@ for SAMPLE in ${SAMPLES}; do
         echo ""
         echo "=== ${SAMPLE} ==="
         echo "Transcritos cuantificados: $(tail -n +2 "${QUANT}" | wc -l)"
-        echo "Transcritos con reads >0: $(awk '$5 > 0' "${QUANT}" | wc -l)"
+        echo "Transcritos con reads >0: $(awk 'NR > 1 && $5 > 0' "${QUANT}" | wc -l)"
         echo "Top 5 transcritos por TPM:"
-        sort -t$'\t' -k4 -nr "${QUANT}" | head -6 | tail -5 | awk -F'\t' '{printf "  %s: %.2f TPM\n", $1, $4}'
+        tail -n +2 "${QUANT}" | sort -t$'\t' -k4,4gr | head -5 | awk -F'\t' '{printf "  %s: %.2f TPM\n", $1, $4}'
     fi
 done
 
 echo ""
 echo "PARAMETROS UTILIZADOS:"
 echo "  -l A              : Deteccion automatica del tipo de libreria"
-echo "  --validateMappings: Validacion selectiva para mayor precision"
+echo "  (por defecto)     : Alineamiento selectivo (--sketch: pseudoalineamiento)"
 echo "  -k ${KMER}            : Tamano del k-mer"

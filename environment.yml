@@ -1,0 +1,26 @@
+# Tools of the practical, at the versions its guide and the lecture slides were run with.
+#
+# Students install from the lock file of their platform (INSTALACION.md), which also fixes
+# every dependency. After changing a version here, regenerate the three lock files:
+#
+#   conda-lock lock --kind explicit -f environment.yml \
+#       --filename-template 'locks/conda-{platform}.lock'
+#
+# then run the practical again and update the results quoted in GUIA_PRACTICA.md.
+name: rnaseq
+channels:
+  - conda-forge
+  - bioconda
+platforms:
+  - linux-64
+  - osx-64
+  - osx-arm64
+dependencies:
+  - fastqc=0.13.0
+  # Build 9 is the first whose macOS binaries read compressed FASTQ (bioconda-recipes#70025).
+  - star=2.7.11b=*_9
+  - salmon=2.14.0
+  - kallisto=0.52.0
+  - subread=2.1.1 # featureCounts
+  - samtools=1.24 # 1.25 needs htslib 1.25; STAR's build is tied to htslib 1.24
+  - multiqc=1.35

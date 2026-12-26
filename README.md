@@ -43,7 +43,9 @@ bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 ## Estructura
 
 ```
-quantification/
+nebrija-quantification-master/
+├── environment.yml     # Herramientas y versiones
+├── locks/              # Entorno exacto por plataforma (conda-lock)
 ├── scripts/            # Pipeline (01-07)
 ├── raw_data/           # FASTQ (se descargan)
 ├── reference/          # Genoma y GTF (se descargan)

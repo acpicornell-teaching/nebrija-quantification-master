@@ -77,21 +77,25 @@ curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Mi
 bash Miniforge3-*.sh -b
 ~/miniforge3/bin/conda init bash  # o zsh en Mac
 
-# Reiniciar terminal, luego:
-mamba create -n rnaseq -c bioconda -c conda-forge \
-    fastqc=0.12.1 star=2.7.11b salmon=1.10.3 kallisto=0.51.1 subread=2.1.1 \
-    samtools multiqc -y
+# Reiniciar terminal, luego descargar la práctica:
+git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
+cd nebrija-quantification-master
+
+# Crear el entorno con el fichero de tu plataforma:
+# Linux/WSL: conda-linux-64.lock   Mac ARM: conda-osx-arm64.lock   Mac Intel: conda-osx-64.lock
+mamba create -n rnaseq --file locks/conda-linux-64.lock -y
 
 # Activar entorno
 mamba activate rnaseq
 ```
 
-### 2.2 Crear y preparar el proyecto
+Las herramientas y sus versiones están en `environment.yml`; los ficheros de `locks/` fijan además todas sus dependencias, para que todos trabajemos con el mismo entorno.
+
+### 2.2 Preparar el proyecto
 
 ```bash
-# Crear la carpeta del proyecto
-mkdir -p quantification
-cd quantification
+# Entrar en la carpeta de la práctica (la que clonaste al instalar)
+cd nebrija-quantification-master
 
 # Crear la estructura de directorios
 mkdir -p raw_data reference fastqc \
@@ -105,7 +109,7 @@ ls -la
 
 Al final de la práctica tendrás:
 ```
-quantification/
+nebrija-quantification-master/
 ├── scripts/          # Scripts del pipeline (01-07)
 ├── raw_data/         # Datos de secuenciación (FASTQ)
 ├── reference/        # Genoma y anotaciones
@@ -222,7 +226,7 @@ Revisa las siguientes secciones y responde:
 
 ## Parte 5: Cuantificación con Salmon
 
-Salmon usa **alineamiento selectivo** (*selective alignment*, el modo por defecto desde la versión 1.0): localiza con rapidez los transcritos candidatos de cada read, valida ese mapeo con una puntuación de alineamiento y después reparte de forma probabilística los reads que encajan en varios transcritos.
+Salmon usa **alineamiento selectivo** (*selective alignment*, su modo por defecto): localiza con rapidez los transcritos candidatos de cada read, valida ese mapeo con una puntuación de alineamiento y después reparte de forma probabilística los reads que encajan en varios transcritos.
 
 ### 5.1 Crear el índice
 
@@ -258,7 +262,6 @@ salmon quant \
     -l A \
     -r raw_data/SRR453566_1.fastq.gz \
     -o salmon_output/SRR453566 \
-    --validateMappings \
     -p 4
 
 # Cuantificar segunda muestra
@@ -267,7 +270,6 @@ salmon quant \
     -l A \
     -r raw_data/SRR453567_1.fastq.gz \
     -o salmon_output/SRR453567 \
-    --validateMappings \
     -p 4
 ```
 
@@ -279,7 +281,6 @@ salmon quant \
 | `-l A` | Detectar automáticamente el tipo de librería |
 | `-r` | Archivo de reads (single-end) |
 | `-o` | Directorio de salida |
-| `--validateMappings` | Alineamiento selectivo. Desde Salmon 1.0 es el comportamiento por defecto y la opción ya no tiene efecto |
 | `-p 4` | Usar 4 threads |
 
 ### 5.3 Examinar resultados
@@ -309,10 +310,10 @@ El archivo `quant.sf` contiene:
 sort -t$'\t' -k4 -nr salmon_output/SRR453566/quant.sf | head -11
 
 # Contar transcritos con expresión > 0
-awk '$5 > 0' salmon_output/SRR453566/quant.sf | wc -l
+awk 'NR > 1 && $5 > 0' salmon_output/SRR453566/quant.sf | wc -l
 
 # Ver tasa de mapeo
-grep "Mapping rate" salmon_output/SRR453566/logs/salmon_quant.log
+grep "mapping rate" salmon_output/SRR453566/logs/salmon_quant.log
 ```
 
 **Preguntas:**
@@ -447,7 +448,7 @@ echo "=== STAR ==="
 grep "Uniquely mapped" star_output/SRR453566_Log.final.out
 
 echo "=== Salmon ==="
-grep "Mapping rate" salmon_output/SRR453566/logs/salmon_quant.log
+grep "mapping rate" salmon_output/SRR453566/logs/salmon_quant.log
 
 echo "=== Kallisto ==="
 cat kallisto_output/SRR453566/run_info.json | grep "n_pseudoaligned"
@@ -470,11 +471,11 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 
 | Rank | STAR (conteos) | Salmon (TPM) | Kallisto (TPM) |
 |------|----------------|--------------|----------------|
-| 1 | YGR192C (TDH3) - 75,596 | YDR524C-B - 37,278 | YDR524C-B - 34,017 |
-| 2 | YLR044C (PDC1) - 59,247 | YJL189W (RPL39) - 35,956 | YLR287C-A - 14,648 |
-| 3 | YKL060C (FBA1) - 55,850 | YFR032C-A - 32,600 | YPR036W-A - 12,292 |
-| 4 | YHR174W (ENO2) - 49,479 | YLR287C-A - 25,688 | YGR192C (TDH3) - 10,778 |
-| 5 | YGL008C (PMA1) - 47,019 | YOR182C (RPS30B) - 19,157 | YLR110C (CCW12) - 9,577 |
+| 1 | YGR192C (TDH3) - 75,596 | YJL189W (RPL39) - 38,750 | YDR524C-B - 34,016 |
+| 2 | YLR044C (PDC1) - 59,247 | YDR524C-B - 36,434 | YLR287C-A - 14,648 |
+| 3 | YKL060C (FBA1) - 55,850 | YFR032C-A (RPL29) - 31,862 | YPR036W-A - 12,291 |
+| 4 | YHR174W (ENO2) - 49,479 | YLR287C-A - 25,100 | YGR192C (TDH3) - 10,778 |
+| 5 | YGL008C (PMA1) - 47,019 | YOR182C (RPS30B) - 18,723 | YLR110C (CCW12) - 9,577 |
 
 **📝 Ejercicio:** ¿Por qué los resultados son tan diferentes entre STAR y Salmon/Kallisto?
 
@@ -519,9 +520,6 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 ```bash
 mamba activate rnaseq  # ¿Activaste el entorno?
 ```
-
-### STAR no funciona en Mac M1/M2/M3/M4
-Comprueba con `STAR --version` que tienes la 2.7.11b, que se instala nativa en Apple Silicon. Si ves otra versión, el entorno es de una guía anterior: bórralo y créalo de nuevo (ver `INSTALACION.md`). Si aun así falla, continúa con Salmon y Kallisto: el análisis de expresión diferencial downstream es igual.
 
 ### La descarga de datos es muy lenta
 Los servidores de ENA/SRA pueden estar saturados. Intenta más tarde o pide los datos al profesor.
