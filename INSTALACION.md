@@ -78,7 +78,7 @@ En el Explorador de Windows, escribe en la barra de direcciones:
 |-------------|-------------|
 | FastQC | Control de calidad de reads |
 | STAR | Alineamiento al genoma (genera BAM) |
-| Salmon | Pseudoalineamiento al transcriptoma |
+| Salmon | Alineamiento selectivo al transcriptoma |
 | Kallisto | Pseudoalineamiento al transcriptoma |
 | samtools | Manipulación de archivos BAM |
 | Subread | featureCounts (cuantificación desde BAM) |

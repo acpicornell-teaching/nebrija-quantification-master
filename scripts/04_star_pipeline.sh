@@ -9,9 +9,7 @@
 # STAR detecta uniones exon-exon automaticamente
 # Genera archivos BAM ordenados y conteos por gen
 #
-# NOTA PARA MAC:
-#   Descomprimir los FASTQ antes de ejecutar:
-#   gunzip -k raw_data/*.fastq.gz
+# Los FASTQ se leen comprimidos (--readFilesCommand "gunzip -c"), tambien en Mac
 #===============================================================================
 
 set -e
@@ -64,7 +62,7 @@ else
          --genomeDir "${INDEXDIR}/" \
          --genomeFastaFiles "${GENOME}" \
          --sjdbGTFfile "${GTF}" \
-         --sjdbOverhang 99 \
+         --sjdbOverhang 100 \
          --genomeSAindexNbases 10
 
     echo "Indice generado correctamente!"

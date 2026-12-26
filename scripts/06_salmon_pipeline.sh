@@ -1,12 +1,12 @@
 #!/bin/bash
 #===============================================================================
-# Script: 05_salmon_pipeline.sh
-# Descripcion: Pipeline Salmon - Pseudoalineamiento y cuantificacion
+# Script: 06_salmon_pipeline.sh
+# Descripcion: Pipeline Salmon - Alineamiento selectivo y cuantificacion
 # Pasos:
 #   1. Indexacion del transcriptoma
 #   2. Cuantificacion de cada muestra
 #
-# Salmon NO genera alineamientos base a base (no BAM)
+# Salmon NO escribe los alineamientos (no hay BAM)
 # Determina probabilisticamente de que transcrito proviene cada read
 # Mucho mas rapido que STAR pero sin archivo BAM para visualizacion
 #===============================================================================
@@ -30,7 +30,7 @@ TRANSCRIPTOME="${REFDIR}/Saccharomyces_cerevisiae.R64-1-1.cdna.all.fa"
 
 echo "========================================"
 echo "Pipeline Salmon"
-echo "Pseudoalineamiento y cuantificacion"
+echo "Alineamiento selectivo y cuantificacion"
 echo "========================================"
 
 cd "${BASEDIR}"

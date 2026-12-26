@@ -25,22 +25,27 @@ mkdir -p "${REFDIR}"
 # URL base de Ensembl
 ENSEMBL_BASE="https://ftp.ensembl.org/pub/release-112"
 
+# Descarga un archivo en el directorio de referencias (curl viene con Linux, WSL y macOS)
+download() {
+    curl -L --fail --progress-bar -o "${REFDIR}/$(basename "$1")" "$1"
+}
+
 # Genoma (FASTA)
 echo ""
 echo "[1/3] Descargando genoma (DNA)..."
-wget -q --show-progress -P "${REFDIR}/" \
+download \
     "${ENSEMBL_BASE}/fasta/saccharomyces_cerevisiae/dna/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz"
 
 # Anotacion (GTF)
 echo ""
 echo "[2/3] Descargando anotacion (GTF)..."
-wget -q --show-progress -P "${REFDIR}/" \
+download \
     "${ENSEMBL_BASE}/gtf/saccharomyces_cerevisiae/Saccharomyces_cerevisiae.R64-1-1.112.gtf.gz"
 
 # Transcriptoma (cDNA para Salmon)
 echo ""
 echo "[3/3] Descargando transcriptoma (cDNA)..."
-wget -q --show-progress -P "${REFDIR}/" \
+download \
     "${ENSEMBL_BASE}/fasta/saccharomyces_cerevisiae/cdna/Saccharomyces_cerevisiae.R64-1-1.cdna.all.fa.gz"
 
 # Descomprimir archivos

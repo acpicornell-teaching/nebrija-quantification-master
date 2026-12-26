@@ -1,6 +1,6 @@
 #!/bin/bash
 #===============================================================================
-# Script: 06_featurecounts.sh
+# Script: 05_featurecounts.sh
 # Descripcion: Cuantificacion alternativa con featureCounts (Subread)
 # Cuenta reads sobre los BAMs generados por STAR
 # Este paso es OPCIONAL - STAR ya genera conteos con --quantMode GeneCounts

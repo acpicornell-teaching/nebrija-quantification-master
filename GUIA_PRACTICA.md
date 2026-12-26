@@ -11,12 +11,24 @@
 
 Al finalizar esta práctica serás capaz de:
 
-1. Comprender la diferencia entre **alineamiento tradicional** (STAR) y **pseudoalineamiento** (Salmon, Kallisto)
+1. Comprender la diferencia entre **alinear al genoma** (STAR) y **cuantificar directamente sobre el transcriptoma** (Salmon, con alineamiento selectivo; Kallisto, con pseudoalineamiento)
 2. Realizar control de calidad de datos de secuenciación con FastQC
 3. Ejecutar un pipeline de cuantificación de expresión génica con tres herramientas
 4. Interpretar los resultados y métricas de calidad
 5. Comparar las ventajas y limitaciones de cada enfoque
 6. Decidir qué herramienta usar según el caso de uso
+
+---
+
+## Relación con las clases
+
+La práctica usa los mismos datos, comandos y resultados que las diapositivas:
+
+| Parte de la práctica | Clase |
+|----------------------|-------|
+| Parte 6 (STAR) | 03 - *Alignment*: uso de STAR y cómo leer `Log.final.out` |
+| Partes 5 y 7 (Salmon y Kallisto) | 04 - *Quantification*, parte 4: índices, cuantificación, `quant.sf`, `abundance.tsv` y TPM |
+| Parte 8 (comparación) | 04 - *Quantification*: por qué coinciden los conteos y no los TPM |
 
 ---
 
@@ -34,7 +46,7 @@ Muestra → Extracción RNA → Fragmentación → Síntesis cDNA → Secuenciac
 
 | Característica | STAR (Alineamiento) | Salmon | Kallisto |
 |----------------|---------------------|--------|----------|
-| **Tipo** | Alineamiento tradicional | Pseudoalineamiento | Pseudoalineamiento |
+| **Tipo** | Alineamiento tradicional | Alineamiento selectivo | Pseudoalineamiento |
 | **Qué hace** | Alinea cada read al genoma | Asigna reads a transcritos | Asigna reads a transcritos |
 | **Referencia** | Genoma + GTF | Transcriptoma | Transcriptoma |
 | **Salida** | BAM + conteos | quant.sf (TPM, counts) | abundance.tsv (TPM, counts) |
@@ -150,7 +162,7 @@ bash scripts/02_download_sra.sh
 ls -lh raw_data/
 
 # Ver primeras líneas de un archivo FASTQ
-zcat raw_data/SRR453566_1.fastq.gz | head -8
+gunzip -c raw_data/SRR453566_1.fastq.gz | head -8
 ```
 
 **Preguntas:**
@@ -209,7 +221,7 @@ Revisa las siguientes secciones y responde:
 
 ## Parte 5: Cuantificación con Salmon
 
-Salmon usa **pseudoalineamiento**: en lugar de alinear cada read base por base, determina probabilísticamente de qué transcrito proviene.
+Salmon usa **alineamiento selectivo** (*selective alignment*, el modo por defecto desde la versión 1.0): localiza con rapidez los transcritos candidatos de cada read, valida ese mapeo con una puntuación de alineamiento y después reparte de forma probabilística los reads que encajan en varios transcritos.
 
 ### 5.1 Crear el índice
 
@@ -266,7 +278,7 @@ salmon quant \
 | `-l A` | Detectar automáticamente el tipo de librería |
 | `-r` | Archivo de reads (single-end) |
 | `-o` | Directorio de salida |
-| `--validateMappings` | Validación adicional para mayor precisión |
+| `--validateMappings` | Alineamiento selectivo. Desde Salmon 1.0 es el comportamiento por defecto y la opción ya no tiene efecto |
 | `-p 4` | Usar 4 threads |
 
 ### 5.3 Examinar resultados
@@ -311,8 +323,8 @@ grep "Mapping rate" salmon_output/SRR453566/logs/salmon_quant.log
 
 ## Parte 6: Alineamiento con STAR (Opcional)
 
-> **Nota:** El script `04_star_pipeline.sh` maneja automáticamente archivos comprimidos (.gz).
-> Los comandos manuales de abajo usan archivos descomprimidos para simplificar.
+> **Nota:** Tanto el script `04_star_pipeline.sh` como los comandos manuales de abajo leen los FASTQ
+> comprimidos (`--readFilesCommand "gunzip -c"`, que funciona igual en Linux y en macOS).
 
 ### 6.1 Crear el índice de STAR
 
@@ -326,7 +338,7 @@ STAR --runThreadN 4 \
      --genomeSAindexNbases 10
 ```
 
-**Nota:** `--genomeSAindexNbases 10` es necesario para genomas pequeños como levadura.
+**Notas:** `--genomeSAindexNbases 10` es necesario para genomas pequeños como levadura. `--sjdbOverhang` es la longitud de los reads menos 1: aquí, 101 − 1 = 100.
 
 ### 6.2 Alinear las muestras
 
@@ -362,6 +374,8 @@ cat star_output/SRR453566_Log.final.out
 - `Uniquely mapped reads %`: > 70% es ideal
 - `% of reads mapped to multiple loci`: < 10% generalmente
 - `% of reads unmapped`: < 20% idealmente
+
+**Los conteos por gen:** `star_output/SRR453566_ReadsPerGene.out.tab` tiene cuatro columnas: el gen, los conteos para una librería sin hebra específica (*unstranded*) y los conteos para cada una de las dos orientaciones. En estos datos las columnas 3 y 4 son aproximadamente la mitad de la 2: la librería no tiene hebra específica y se usa la columna 2.
 
 ---
 
@@ -400,6 +414,8 @@ kallisto quant \
 **Parámetros single-end:**
 - `-l 200`: Longitud estimada del fragmento
 - `-s 20`: Desviación estándar del fragmento
+
+Son una suposición: con reads single-end no se puede medir el tamaño de los fragmentos. (Con las dos lecturas de cada par, Kallisto lo estima en unas 203 bases para estos datos.)
 
 ### 7.3 Examinar resultados
 
@@ -465,7 +481,7 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 
 | Característica | STAR | Salmon | Kallisto |
 |----------------|------|--------|----------|
-| **Tipo** | Alineamiento | Pseudoalineamiento | Pseudoalineamiento |
+| **Tipo** | Alineamiento | Alineamiento selectivo | Pseudoalineamiento |
 | **Referencia** | Genoma + GTF | Transcriptoma | Transcriptoma |
 | **Salida principal** | BAM | quant.sf | abundance.tsv |
 | **Mapping rate** | ~88% | ~80% | ~78% |
@@ -477,13 +493,13 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 
 1. **¿Por qué STAR tiene mayor tasa de mapeo que Salmon y Kallisto?**
 
-2. **¿Por qué Salmon y Kallisto dan resultados ligeramente diferentes si ambos usan pseudoalineamiento?**
+2. **¿Por qué Salmon y Kallisto dan resultados diferentes si los dos cuantifican sobre el mismo transcriptoma?**
 
 3. **Si tuvieras 100 muestras de tejido humano para análisis de expresión diferencial, ¿qué herramienta elegirías?**
 
 4. **¿Qué ventaja tiene Kallisto sobre Salmon (o viceversa)?**
 
-5. **¿Qué información se "pierde" al usar pseudoalineamiento?**
+5. **¿Qué información se "pierde" al cuantificar sin alinear al genoma?**
 
 ---
 
@@ -503,8 +519,8 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 mamba activate rnaseq  # ¿Activaste el entorno?
 ```
 
-### STAR no funciona en Mac M1/M2/M3
-Usa Salmon como alternativa. El análisis de expresión diferencial downstream es igual.
+### STAR no funciona en Mac M1/M2/M3/M4
+Comprueba que creaste el entorno con `CONDA_SUBDIR=osx-64` y `star=2.7.9a` (ver `INSTALACION.md`): así STAR se ejecuta a través de Rosetta 2. Si aun así falla, continúa con Salmon y Kallisto: el análisis de expresión diferencial downstream es igual.
 
 ### La descarga de datos es muy lenta
 Los servidores de ENA/SRA pueden estar saturados. Intenta más tarde o pide los datos al profesor.

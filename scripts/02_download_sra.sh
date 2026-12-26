@@ -3,7 +3,8 @@
 # Script: 02_download_sra.sh
 # Descripcion: Descarga datos de RNA-seq desde ENA
 # Estudio: RNA-seq de S. cerevisiae
-# Muestras (single-end):
+# Muestras (carreras paired-end; se descarga solo la lectura 1 y se analiza
+# como single-end):
 #   - SRR453566: ~5.7M reads
 #   - SRR453567: ~7.6M reads
 #===============================================================================
@@ -63,4 +64,4 @@ echo "Archivos en: ${RAWDIR}/"
 ls -lh "${RAWDIR}/"
 
 echo ""
-echo "Nota: Estos datos son single-end (solo _1.fastq.gz)"
+echo "Nota: las carreras son paired-end; se descarga solo _1.fastq.gz y se analiza como single-end"

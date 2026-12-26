@@ -7,14 +7,14 @@ Pipeline de análisis RNA-seq para *Saccharomyces cerevisiae* comparando tres m�
 | Herramienta | Tipo | Descripción |
 |-------------|------|-------------|
 | **STAR** + featureCounts | Alineamiento | Alinea reads al genoma y cuenta sobre anotación GTF |
-| **Salmon** | Pseudoalineamiento | Cuantifica directamente sobre el transcriptoma |
+| **Salmon** | Alineamiento selectivo | Cuantifica directamente sobre el transcriptoma |
 | **Kallisto** | Pseudoalineamiento | Similar a Salmon, genera archivos para sleuth |
 
 ## Objetivo didáctico
 
 Comparar las diferencias entre:
 - **Alineamiento tradicional** (STAR): Más lento, genera BAM visualizable, detecta splicing
-- **Pseudoalineamiento** (Salmon/Kallisto): Más rápido, solo cuantificación, ideal para DE
+- **Cuantificación sobre el transcriptoma** (Salmon/Kallisto): Más rápida, solo cuantificación, ideal para DE
 
 ## Documentación
 
@@ -35,7 +35,7 @@ bash scripts/02_download_sra.sh         # Datos RNA-seq
 bash scripts/03_fastqc.sh               # Control de calidad
 bash scripts/04_star_pipeline.sh        # STAR (alineamiento)
 bash scripts/05_featurecounts.sh        # Conteos desde BAM de STAR
-bash scripts/06_salmon_pipeline.sh      # Salmon (pseudoalineamiento)
+bash scripts/06_salmon_pipeline.sh      # Salmon (alineamiento selectivo)
 bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 ```
 
