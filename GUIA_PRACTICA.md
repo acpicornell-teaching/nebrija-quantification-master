@@ -79,7 +79,8 @@ bash Miniforge3-*.sh -b
 
 # Reiniciar terminal, luego:
 mamba create -n rnaseq -c bioconda -c conda-forge \
-    fastqc star salmon kallisto samtools sra-tools subread multiqc -y
+    fastqc=0.12.1 star=2.7.11b salmon=1.10.3 kallisto=0.51.1 subread=2.1.1 \
+    samtools multiqc -y
 
 # Activar entorno
 mamba activate rnaseq
@@ -520,7 +521,7 @@ mamba activate rnaseq  # ¿Activaste el entorno?
 ```
 
 ### STAR no funciona en Mac M1/M2/M3/M4
-Comprueba que creaste el entorno con `CONDA_SUBDIR=osx-64` y `star=2.7.9a` (ver `INSTALACION.md`): así STAR se ejecuta a través de Rosetta 2. Si aun así falla, continúa con Salmon y Kallisto: el análisis de expresión diferencial downstream es igual.
+Comprueba con `STAR --version` que tienes la 2.7.11b, que se instala nativa en Apple Silicon. Si ves otra versión, el entorno es de una guía anterior: bórralo y créalo de nuevo (ver `INSTALACION.md`). Si aun así falla, continúa con Salmon y Kallisto: el análisis de expresión diferencial downstream es igual.
 
 ### La descarga de datos es muy lenta
 Los servidores de ENA/SRA pueden estar saturados. Intenta más tarde o pide los datos al profesor.

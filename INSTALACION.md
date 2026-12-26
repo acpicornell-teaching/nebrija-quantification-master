@@ -82,7 +82,6 @@ En el Explorador de Windows, escribe en la barra de direcciones:
 | Kallisto | Pseudoalineamiento al transcriptoma |
 | samtools | Manipulación de archivos BAM |
 | Subread | featureCounts (cuantificación desde BAM) |
-| SRA Toolkit | Descarga de datos de NCBI |
 | MultiQC | Informes agregados |
 
 ---
@@ -130,20 +129,20 @@ bash Miniforge3-*.sh -b
 
 ### Paso 4: Crear el entorno
 
-**Linux / Windows (WSL):**
+El mismo comando sirve en Linux, Windows (WSL) y Mac (Intel y Apple Silicon):
+
 ```bash
 mamba create -n rnaseq -c bioconda -c conda-forge \
-    fastqc star salmon samtools sra-tools subread multiqc kallisto -y
+    fastqc=0.12.1 star=2.7.11b salmon=1.10.3 kallisto=0.51.1 subread=2.1.1 \
+    samtools multiqc -y
 ```
 
-**Mac (Intel o Apple Silicon):**
-```bash
-CONDA_SUBDIR=osx-64 mamba create -n rnaseq -c bioconda -c conda-forge \
-    star=2.7.9a fastqc salmon samtools sra-tools subread multiqc kallisto -y
-```
+> Las versiones están fijadas para que tus resultados coincidan con los de la guía.
+> En Mac con Apple Silicon (M1/M2/M3/M4) todos los programas se instalan nativos:
+> no hace falta Rosetta ni `CONDA_SUBDIR=osx-64`.
 
-> **Nota para Mac:** Usamos `CONDA_SUBDIR=osx-64` y `star=2.7.9a` porque versiones
-> más recientes pueden tener problemas leyendo archivos FASTQ comprimidos.
+> **¿Creaste el entorno con una versión anterior de esta guía?** Bórralo con
+> `mamba env remove -n rnaseq` y créalo de nuevo con el comando de arriba.
 
 ### Paso 5: Activar el entorno
 
@@ -158,14 +157,16 @@ STAR --version
 salmon --version
 kallisto version
 fastqc --version
+featureCounts -v
 ```
 
-Deberías ver (versiones aproximadas):
+Deberías ver:
 ```
-STAR 2.7.11b (Linux/WSL) o 2.7.9a (Mac)
-salmon 1.10.x
-kallisto 0.51.x
-FastQC v0.12.x
+2.7.11b
+salmon 1.10.3
+kallisto, version 0.51.1
+FastQC v0.12.1
+featureCounts v2.1.1
 ```
 
 ---
@@ -205,27 +206,13 @@ mamba shell init --shell bash --root-prefix=~/miniforge3
 
 Cierra y abre una nueva terminal después del paso 3.
 
-### STAR no lee los archivos FASTQ (0 reads) - Solo Mac
+### Las versiones no coinciden con las de la guía
 
-En Mac, usa STAR 2.7.9a. Verifica con:
-```bash
-STAR --version  # Mac: debe mostrar 2.7.9a
-```
-
-Si tienes otra versión en Mac, reinstala el entorno siguiendo el paso 4.
-
-### Error al leer archivos .gz en Mac
-
-Descomprime los FASTQ antes de usar STAR:
-```bash
-gunzip -k raw_data/*.fastq.gz
-```
-
-### SRA Toolkit: "prefetch" no funciona
+El entorno se creó con otro comando. Bórralo y créalo de nuevo siguiendo el paso 4:
 
 ```bash
-vdb-config --interactive
-# Presiona 's' para guardar y 'x' para salir
+mamba deactivate
+mamba env remove -n rnaseq
 ```
 
 ### WSL: "wsl --install" no funciona
