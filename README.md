@@ -73,7 +73,3 @@ quantification/
 
 > STAR tiene mayor tasa porque alinea al genoma completo (incluye regiones no anotadas).
 > Salmon y Kallisto solo mapean al transcriptoma conocido.
-
-## Licencia
-
-Material educativo para el Máster en Bioinformática.
