@@ -31,6 +31,6 @@ check samtools samtools samtools --version
 check MultiQC multiqc multiqc --version
 
 if [[ "${status}" -ne 0 ]]; then
-  echo "The environment does not match environment.yml: create it again from locks/ (INSTALACION.md)."
+  echo "The environment does not match environment.yml: create it again from locks/ (01_INSTALACION.md)."
 fi
 exit "${status}"

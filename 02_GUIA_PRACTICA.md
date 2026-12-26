@@ -1,6 +1,7 @@
 # Práctica Guiada: Análisis de RNA-seq
 ## Cuantificación con STAR, Salmon y Kallisto
 
+**Antes de empezar:** instala el software con [01_INSTALACION.md](01_INSTALACION.md)
 **Organismo:** *Saccharomyces cerevisiae* (levadura)
 **Duración estimada:** 2-3 horas
 **Nivel:** Máster en Bioinformática
@@ -66,35 +67,18 @@ Muestra → Extracción RNA → Fragmentación → Síntesis cDNA → Secuenciac
 
 ### 2.1 Instalación del software
 
-Sigue las instrucciones en `INSTALACION.md`. Resumen:
-
-```bash
-# Descargar e instalar Miniforge (ver INSTALACION.md para tu sistema)
-# Linux/WSL: Miniforge3-Linux-x86_64.sh
-# Mac ARM:   Miniforge3-Darwin-arm64.sh
-curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
-bash Miniforge3-*.sh -b
-~/miniforge3/bin/conda init bash  # o zsh en Mac
-
-# Reiniciar terminal, luego descargar la práctica:
-git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
-cd nebrija-quantification-master
-
-# Crear el entorno con el fichero de tu plataforma:
-# Linux/WSL: conda-linux-64.lock   Mac: conda-osx-arm64.lock
-mamba create -n rnaseq --file locks/conda-linux-64.lock -y
-
-# Activar entorno
-mamba activate rnaseq
-```
+Si todavía no lo has hecho, sigue [01_INSTALACION.md](01_INSTALACION.md) de principio a fin. Al terminar tendrás la carpeta `nebrija-quantification-master` (con esta guía y los scripts) y el entorno `rnaseq` (con todos los programas).
 
 Las herramientas y sus versiones están en `environment.yml`; los ficheros de `locks/` fijan además todas sus dependencias, para que todos trabajemos con el mismo entorno.
 
 ### 2.2 Preparar el proyecto
 
+Haz esto al empezar, y repite las dos primeras líneas cada vez que abras una terminal nueva:
+
 ```bash
-# Entrar en la carpeta de la práctica (la que clonaste al instalar)
-cd nebrija-quantification-master
+# Entrar en la carpeta de la práctica y activar el entorno
+cd ~/nebrija-quantification-master
+mamba activate rnaseq
 
 # Crear la estructura de directorios
 mkdir -p raw_data reference fastqc \
@@ -510,6 +494,14 @@ tail -n +2 kallisto_output/SRR453566/abundance.tsv | sort -k5 -nr | head -10
 - [Manual de STAR](https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf)
 - [Tutorial RNA-seq de Harvard](https://hbctraining.github.io/Intro-to-rnaseq-hpc-salmon/)
 - [SGD - Saccharomyces Genome Database](https://www.yeastgenome.org/)
+
+---
+
+## Entrega y soluciones
+
+1. Entrega tus respuestas a los ejercicios como indique el profesor.
+2. Después de la entrega recibirás una clave.
+3. Con ella, sigue [03_DESCIFRAR_SOLUCIONES.md](03_DESCIFRAR_SOLUCIONES.md) para abrir `04_SOLUCIONES.md` y compara tus respuestas.
 
 ---
 

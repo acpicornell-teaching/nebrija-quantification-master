@@ -14,7 +14,7 @@
 set -euo pipefail
 
 answer_names='(soluci|respuesta|solution|answer)'      # file names that must be encrypted...
-allowed_names='^DESCIFRAR_SOLUCIONES\.md$'             # ...except the instructions to decrypt
+allowed_names='^(03_)?DESCIFRAR_SOLUCIONES\.md$'       # ...except the instructions to decrypt
 answer_marks='<details|<summary|^[[:space:]]*\*\*(respuestas?|soluci.{1,2}n(es)?)[^[:alnum:]]'
 
 if [ "$#" -eq 0 ]; then set -- HEAD; fi

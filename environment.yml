@@ -1,12 +1,12 @@
 # Tools of the practical, at the versions its guide and the lecture slides were run with.
 #
-# Students install from the lock file of their platform (INSTALACION.md), which also fixes
+# Students install from the lock file of their platform (01_INSTALACION.md), which also fixes
 # every dependency. After changing a version here, regenerate the three lock files:
 #
 #   conda-lock lock --kind explicit -f environment.yml \
 #       --filename-template 'locks/conda-{platform}.lock'
 #
-# then run the practical again and update the results quoted in GUIA_PRACTICA.md.
+# then run the practical again and update the results quoted in 02_GUIA_PRACTICA.md.
 name: rnaseq
 channels:
   - conda-forge

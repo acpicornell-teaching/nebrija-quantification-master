@@ -10,7 +10,9 @@
 
 ---
 
-## Windows: Instalación de WSL2 + Ubuntu
+## Solo Windows: instalar WSL2 + Ubuntu
+
+> **¿Usas Mac o Linux?** Sáltate este apartado y ve a [Instalación con Miniforge/Mamba](#instalación-con-miniforgemamba).
 
 > **¿Qué es WSL?** Windows Subsystem for Linux permite ejecutar Linux dentro de Windows sin máquina virtual. Es la forma recomendada de hacer bioinformática en Windows.
 
@@ -19,7 +21,7 @@
 - Windows 10 (versión 2004+) o Windows 11
 - Virtualización habilitada en BIOS (generalmente ya está activa)
 
-### Paso 1: Instalar WSL2
+### Windows, paso 1: Instalar WSL2
 
 Abre **PowerShell como Administrador** (clic derecho → "Ejecutar como administrador") y ejecuta:
 
@@ -29,39 +31,28 @@ wsl --install
 
 Esto instala WSL2 y Ubuntu automáticamente. **Reinicia el ordenador** cuando termine.
 
-### Paso 2: Configurar Ubuntu
+### Windows, paso 2: Configurar Ubuntu
 
 Después de reiniciar, busca "Ubuntu" en el menú de inicio y ábrelo. La primera vez te pedirá:
 
 1. **Crear un nombre de usuario** (en minúsculas, sin espacios)
 2. **Crear una contraseña** (no se muestra mientras escribes, es normal)
 
-### Paso 3: Actualizar Ubuntu
+### Windows, paso 3: Actualizar Ubuntu
 
 ```bash
 sudo apt update && sudo apt upgrade -y
 ```
 
-### Paso 4: Instalar dependencias básicas
+### Windows, paso 4: Instalar dependencias básicas
 
 ```bash
 sudo apt install -y curl wget git build-essential
 ```
 
-### Acceder a tus archivos de Windows
+### Dónde trabajar
 
-Desde Ubuntu, tus archivos de Windows están en `/mnt/c/`:
-
-```bash
-# Ir a tu carpeta de usuario de Windows
-cd /mnt/c/Users/TU_USUARIO/
-
-# Crear carpeta para la práctica
-mkdir -p Work
-cd Work
-```
-
-> **Recomendación:** Trabaja en el sistema de archivos de Linux (`~/`) para mejor rendimiento, no en `/mnt/c/`.
+Trabaja siempre en la carpeta personal de Ubuntu (`~`), que es donde se instala la práctica más abajo. Tus archivos de Windows también se ven desde Ubuntu, en `/mnt/c/`, pero allí todo va mucho más lento.
 
 ### Abrir carpeta de Ubuntu desde Windows
 
@@ -89,6 +80,8 @@ En el Explorador de Windows, escribe en la barra de direcciones:
 ## Instalación con Miniforge/Mamba
 
 Mamba es un gestor de paquetes rápido para bioinformática.
+
+Todos los comandos se escriben en una **terminal**: en Mac, la aplicación *Terminal*; en Windows, *Ubuntu* (el apartado anterior); en Linux, tu terminal habitual. Copia cada bloque, pégalo en la terminal y pulsa Intro. Haz los pasos en orden, sin saltarte ninguno.
 
 ### Paso 1: Descargar Miniforge
 
@@ -125,16 +118,19 @@ bash Miniforge3-*.sh -b
 ### Paso 4: Descargar la práctica
 
 ```bash
+cd ~
 git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
 cd nebrija-quantification-master
 ```
+
+Esto crea la carpeta `nebrija-quantification-master` en tu carpeta personal, con la guía y los scripts, y te deja dentro de ella.
 
 > En Mac, la primera vez que uses `git` el sistema te ofrecerá instalar las
 > herramientas de línea de comandos: acepta y repite el comando.
 
 ### Paso 5: Crear el entorno
 
-Desde la carpeta de la práctica, con el fichero de tu plataforma:
+Sin salir de la carpeta de la práctica, ejecuta **solo** el comando de tu sistema:
 
 **Linux / Windows (WSL):**
 ```bash
@@ -146,13 +142,11 @@ mamba create -n rnaseq --file locks/conda-linux-64.lock -y
 mamba create -n rnaseq --file locks/conda-osx-arm64.lock -y
 ```
 
+Tarda unos minutos: descarga e instala todos los programas de la práctica en un entorno llamado `rnaseq`.
+
 > Las herramientas y sus versiones están en `environment.yml`. Cada fichero de `locks/`
 > fija además la versión exacta de todas sus dependencias, así tu entorno es idéntico al
 > que se usó para escribir la guía y tus resultados coinciden con los suyos.
-> En Apple Silicon todos los programas son nativos: no hace falta Rosetta.
-
-> **¿Creaste el entorno con una versión anterior de esta guía?** Bórralo con
-> `mamba env remove -n rnaseq` y créalo de nuevo con el comando de arriba.
 
 ### Paso 6: Activar el entorno
 
@@ -163,29 +157,32 @@ mamba activate rnaseq
 ### Paso 7: Verificar instalación
 
 ```bash
-STAR --version
-salmon --version
-kallisto version
-fastqc --version
-featureCounts -v
+bash tools/check_env.sh
 ```
 
-Deberías ver:
+Deberías ver siete líneas que empiezan por `ok`:
 ```
-2.7.11b
-salmon 2.14.0
-kallisto, version 0.52.0
-FastQC v0.13.0
-featureCounts v2.1.1
+ok    STAR 2.7.11b
+ok    Salmon 2.14.0
+ok    kallisto 0.52.0
+ok    FastQC 0.13.0
+ok    featureCounts 2.1.1
+ok    samtools 1.24
+ok    MultiQC 1.35
 ```
+
+Si alguna empieza por `FAIL`, mira [Problemas comunes](#problemas-comunes).
+
+**Ya está todo instalado. Siguiente paso: [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md).**
 
 ---
 
 ## Uso diario
 
-Cada vez que abras una terminal nueva:
+Cada vez que abras una terminal nueva, entra en la carpeta de la práctica y activa el entorno:
 
 ```bash
+cd ~/nebrija-quantification-master
 mamba activate rnaseq
 ```
 
@@ -218,7 +215,7 @@ Cierra y abre una nueva terminal después del paso 3.
 
 ### Las versiones no coinciden con las de la guía
 
-El entorno se creó con otro comando. Bórralo y créalo de nuevo siguiendo el paso 5:
+Si `bash tools/check_env.sh` muestra alguna línea `FAIL`, el entorno se creó con otro comando. Bórralo y créalo de nuevo siguiendo el paso 5:
 
 ```bash
 mamba deactivate
@@ -233,25 +230,14 @@ mamba env remove -n rnaseq
 
 ### WSL: Rendimiento lento con archivos en /mnt/c/
 
-Los archivos en `/mnt/c/` (disco de Windows) son más lentos. Solución:
+Los archivos en `/mnt/c/` (disco de Windows) son más lentos. Si clonaste la práctica allí, cópiala a la carpeta personal de Ubuntu y trabaja desde ella:
 
 ```bash
-# Copiar el proyecto al sistema de archivos de Linux
-cp -r /mnt/c/Users/TU_USUARIO/rnaseq_practice ~/
-cd ~/rnaseq_practice
+cp -r /mnt/c/Users/TU_USUARIO/nebrija-quantification-master ~/
+cd ~/nebrija-quantification-master
 ```
 
 ### WSL: No tengo suficiente espacio en disco
 
 WSL usa el disco C: por defecto. Para mover a otro disco, consulta la [documentación de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/disk-space).
 
----
-
-## Verificación rápida
-
-```bash
-mamba activate rnaseq
-bash tools/check_env.sh
-```
-
-Comprueba que cada herramienta responde con la versión de `environment.yml`: una línea `ok` por herramienta.

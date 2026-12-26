@@ -2,6 +2,27 @@
 
 Pipeline de análisis RNA-seq para *Saccharomyces cerevisiae* comparando tres métodos de cuantificación.
 
+## Empieza aquí
+
+Sigue los documentos en este orden, de arriba abajo:
+
+| Paso | Qué haces | Documento |
+|------|-----------|-----------|
+| 1 | **Instalar** el software y descargar la práctica (una sola vez) | [01_INSTALACION.md](01_INSTALACION.md) |
+| 2 | **Hacer la práctica** y contestar a sus ejercicios | [02_GUIA_PRACTICA.md](02_GUIA_PRACTICA.md) |
+| 3 | **Entregar** tus respuestas al profesor | |
+| 4 | **Abrir las soluciones** con la clave que recibirás tras la entrega | [03_DESCIFRAR_SOLUCIONES.md](03_DESCIFRAR_SOLUCIONES.md) |
+| 5 | **Comparar** tus respuestas con las soluciones | `04_SOLUCIONES.md` |
+
+`04_SOLUCIONES.md` está cifrado: hasta el paso 4 se ve como un fichero ilegible. Es lo esperado.
+
+## Requisitos
+
+- **Linux**, **macOS** (Apple Silicon) o **Windows** (via WSL2)
+- 8 GB RAM mínimo
+- 10 GB espacio en disco
+- Conexión a internet
+
 ## Métodos incluidos
 
 | Herramienta | Tipo | Descripción |
@@ -16,21 +37,11 @@ Comparar las diferencias entre:
 - **Alineamiento tradicional** (STAR): Más lento, genera BAM visualizable, detecta splicing
 - **Cuantificación sobre el transcriptoma** (Salmon/Kallisto): Más rápida, solo cuantificación, ideal para DE
 
-## Documentación
+## Scripts, en orden
 
-| Documento | Descripción |
-|-----------|-------------|
-| **[GUIA_PRACTICA.md](GUIA_PRACTICA.md)** | Ejercicio guiado paso a paso |
-| [INSTALACION.md](INSTALACION.md) | Instalación del software (Linux, Mac, Windows) |
-| SOLUCIONES.md | Respuestas de los ejercicios, cifradas. Se abren con la clave que se facilita tras la entrega: [DESCIFRAR_SOLUCIONES.md](DESCIFRAR_SOLUCIONES.md) |
-
-## Inicio Rápido
+La guía los ejecuta uno a uno, con el entorno `rnaseq` activado:
 
 ```bash
-# 1. Instalar software (ver INSTALACION.md)
-mamba activate rnaseq
-
-# 2. Ejecutar paso a paso:
 bash scripts/01_download_reference.sh   # Genoma y anotaciones
 bash scripts/02_download_sra.sh         # Datos RNA-seq
 bash scripts/03_fastqc.sh               # Control de calidad
@@ -42,11 +53,15 @@ bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 
 ## Estructura
 
+Las carpetas de datos y resultados se crean durante la práctica.
+
 ```
 nebrija-quantification-master/
+├── 01_ … 04_ *.md      # Los documentos de arriba
 ├── environment.yml     # Herramientas y versiones
 ├── locks/              # Entorno exacto por plataforma (conda-lock)
 ├── scripts/            # Pipeline (01-07)
+├── tools/              # Comprobaciones del entorno y del repositorio
 ├── raw_data/           # FASTQ (se descargan)
 ├── reference/          # Genoma y GTF (se descargan)
 ├── fastqc/             # Informes de calidad
@@ -58,13 +73,6 @@ nebrija-quantification-master/
 ├── kallisto_index/     # Índice Kallisto
 └── kallisto_output/    # Cuantificación Kallisto (abundance.tsv)
 ```
-
-## Requisitos
-
-- 8 GB RAM mínimo
-- 10 GB espacio en disco
-- **Linux**, **macOS** o **Windows** (via WSL2)
-- Conexión a internet
 
 ## Resultados esperados
 
