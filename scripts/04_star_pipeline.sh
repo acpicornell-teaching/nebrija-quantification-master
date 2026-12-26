@@ -19,7 +19,9 @@ THREADS=4
 SAMPLES="SRR453566 SRR453567"
 
 # Directorios
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 REFDIR="${BASEDIR}/reference"
 RAWDIR="${BASEDIR}/raw_data"
 INDEXDIR="${BASEDIR}/star_index"
@@ -34,8 +36,14 @@ echo "Pipeline STAR"
 echo "Alineamiento splice-aware al genoma"
 echo "========================================"
 
-cd "${BASEDIR}"
-mkdir -p "${INDEXDIR}" "${OUTDIR}"
+# Comprobar que el entorno esta activado
+if ! command -v STAR > /dev/null 2>&1; then
+    echo "ERROR: no se encuentra STAR."
+    echo "Activa primero el entorno: mamba activate rnaseq"
+    exit 1
+fi
+
+mkdir -p "${OUTDIR}"
 
 # Verificar archivos de referencia
 if [ ! -f "${GENOME}" ] || [ ! -f "${GTF}" ]; then
@@ -57,13 +65,19 @@ if [ -f "${INDEXDIR}/SA" ]; then
     echo "Indice ya existe, saltando generacion..."
 else
     echo "Generando indice (esto puede tardar unos minutos)..."
+    # Se genera aparte y se mueve al final: un indice a medias no cuenta como hecho
+    rm -rf "${INDEXDIR}.tmp"
+    mkdir -p "${INDEXDIR}.tmp"
     STAR --runThreadN ${THREADS} \
          --runMode genomeGenerate \
-         --genomeDir "${INDEXDIR}/" \
+         --genomeDir "${INDEXDIR}.tmp/" \
          --genomeFastaFiles "${GENOME}" \
          --sjdbGTFfile "${GTF}" \
          --sjdbOverhang 100 \
-         --genomeSAindexNbases 10
+         --genomeSAindexNbases 10 \
+         --outFileNamePrefix "${INDEXDIR}.tmp/"
+    rm -rf "${INDEXDIR}"
+    mv "${INDEXDIR}.tmp" "${INDEXDIR}"
 
     echo "Indice generado correctamente!"
 fi
@@ -92,8 +106,8 @@ for SAMPLE in ${SAMPLES}; do
         exit 1
     fi
 
-    # Verificar si ya se proceso
-    if [ -f "${OUTDIR}/${SAMPLE}_Aligned.sortedByCoord.out.bam" ]; then
+    # Verificar si ya se proceso (STAR escribe Log.final.out solo cuando termina bien)
+    if [ -f "${OUTDIR}/${SAMPLE}_Log.final.out" ]; then
         echo "Muestra ya procesada, saltando..."
         continue
     fi

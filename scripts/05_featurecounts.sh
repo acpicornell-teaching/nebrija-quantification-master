@@ -12,7 +12,9 @@ set -e
 THREADS=4
 
 # Directorios
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 REFDIR="${BASEDIR}/reference"
 STARDIR="${BASEDIR}/star_output"
 OUTDIR="${BASEDIR}/counts"
@@ -25,7 +27,13 @@ echo "Cuantificacion con featureCounts"
 echo "(Paso opcional)"
 echo "========================================"
 
-cd "${BASEDIR}"
+# Comprobar que el entorno esta activado
+if ! command -v featureCounts > /dev/null 2>&1; then
+    echo "ERROR: no se encuentra featureCounts."
+    echo "Activa primero el entorno: mamba activate rnaseq"
+    exit 1
+fi
+
 mkdir -p "${OUTDIR}"
 
 # Verificar anotacion

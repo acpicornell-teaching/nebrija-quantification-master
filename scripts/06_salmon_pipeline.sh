@@ -19,7 +19,9 @@ KMER=31
 SAMPLES="SRR453566 SRR453567"
 
 # Directorios
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 REFDIR="${BASEDIR}/reference"
 RAWDIR="${BASEDIR}/raw_data"
 INDEXDIR="${BASEDIR}/salmon_index"
@@ -33,8 +35,14 @@ echo "Pipeline Salmon"
 echo "Alineamiento selectivo y cuantificacion"
 echo "========================================"
 
-cd "${BASEDIR}"
-mkdir -p "${INDEXDIR}" "${OUTDIR}"
+# Comprobar que el entorno esta activado
+if ! command -v salmon > /dev/null 2>&1; then
+    echo "ERROR: no se encuentra salmon."
+    echo "Activa primero el entorno: mamba activate rnaseq"
+    exit 1
+fi
+
+mkdir -p "${OUTDIR}"
 
 # Verificar archivo de referencia
 if [ ! -f "${TRANSCRIPTOME}" ]; then
@@ -56,10 +64,14 @@ if [ -f "${INDEXDIR}/info.json" ]; then
     echo "Indice ya existe, saltando generacion..."
 else
     echo "Indexando transcriptoma (k-mer size: ${KMER})..."
+    # Se genera aparte y se mueve al final: un indice a medias no cuenta como hecho
+    rm -rf "${INDEXDIR}.tmp"
     salmon index \
         -t "${TRANSCRIPTOME}" \
-        -i "${INDEXDIR}" \
+        -i "${INDEXDIR}.tmp" \
         -k ${KMER}
+    rm -rf "${INDEXDIR}"
+    mv "${INDEXDIR}.tmp" "${INDEXDIR}"
 
     echo "Indice generado correctamente!"
 fi

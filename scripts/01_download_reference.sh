@@ -8,7 +8,9 @@
 set -e  # Salir si hay error
 
 # Directorio base
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 REFDIR="${BASEDIR}/reference"
 
 echo "========================================"
@@ -17,7 +19,6 @@ echo "Organismo: Saccharomyces cerevisiae"
 echo "Release: 112"
 echo "========================================"
 
-cd "${BASEDIR}"
 
 # Crear directorio si no existe
 mkdir -p "${REFDIR}"

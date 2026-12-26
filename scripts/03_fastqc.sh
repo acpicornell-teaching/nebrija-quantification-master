@@ -15,7 +15,9 @@ set -e
 THREADS=4
 
 # Directorios
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 RAWDIR="${BASEDIR}/raw_data"
 QCDIR="${BASEDIR}/fastqc"
 
@@ -23,7 +25,13 @@ echo "========================================"
 echo "Control de calidad con FastQC"
 echo "========================================"
 
-cd "${BASEDIR}"
+# Comprobar que el entorno esta activado
+if ! command -v fastqc > /dev/null 2>&1; then
+    echo "ERROR: no se encuentra fastqc."
+    echo "Activa primero el entorno: mamba activate rnaseq"
+    exit 1
+fi
+
 mkdir -p "${QCDIR}"
 
 # Verificar que existen archivos FASTQ

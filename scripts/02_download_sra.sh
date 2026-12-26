@@ -12,7 +12,9 @@
 set -e
 
 # Directorio base
-BASEDIR="$(dirname "$0")/.."
+# (el script funciona igual desde cualquier carpeta: primero entra en la de la practica)
+cd "$(dirname "$0")/.."
+BASEDIR="."
 RAWDIR="${BASEDIR}/raw_data"
 
 # Muestras, con la suma MD5 que publica ENA para cada archivo
@@ -62,7 +64,6 @@ echo "Descargando datos de RNA-seq desde ENA"
 echo "Organismo: Saccharomyces cerevisiae"
 echo "========================================"
 
-cd "${BASEDIR}"
 mkdir -p "${RAWDIR}"
 
 for i in "${!SAMPLES[@]}"; do
