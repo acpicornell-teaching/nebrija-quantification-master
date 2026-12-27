@@ -56,7 +56,7 @@ bash scripts/07_kallisto_pipeline.sh    # Kallisto (pseudoalineamiento)
 Las carpetas de datos y resultados se crean durante la práctica.
 
 ```
-nebrija-quantification-master/
+rnaseq-quantification-practical/
 ├── 01_ … 04_ *.md      # Los documentos de arriba
 ├── environment.yml     # Herramientas y versiones
 ├── locks/              # Entorno exacto por plataforma (conda-lock)

@@ -67,7 +67,7 @@ Muestra → Extracción RNA → Fragmentación → Síntesis cDNA → Secuenciac
 
 ### 2.1 Instalación del software
 
-Si todavía no lo has hecho, sigue [01_INSTALACION.md](01_INSTALACION.md) de principio a fin. Al terminar tendrás la carpeta `nebrija-quantification-master` (con esta guía y los scripts) y el entorno `rnaseq` (con todos los programas).
+Si todavía no lo has hecho, sigue [01_INSTALACION.md](01_INSTALACION.md) de principio a fin. Al terminar tendrás la carpeta `rnaseq-quantification-practical` (con esta guía y los scripts) y el entorno `rnaseq` (con todos los programas).
 
 Las herramientas y sus versiones están en `environment.yml`; los ficheros de `locks/` fijan además todas sus dependencias, para que todos trabajemos con el mismo entorno.
 
@@ -77,7 +77,7 @@ Haz esto al empezar, y repite las dos primeras líneas cada vez que abras una te
 
 ```bash
 # Entrar en la carpeta de la práctica y activar el entorno
-cd ~/nebrija-quantification-master
+cd ~/rnaseq-quantification-practical
 mamba activate rnaseq
 
 # Crear la estructura de directorios
@@ -92,7 +92,7 @@ ls -la
 
 Al final de la práctica tendrás:
 ```
-nebrija-quantification-master/
+rnaseq-quantification-practical/
 ├── scripts/          # Scripts del pipeline (01-07)
 ├── raw_data/         # Datos de secuenciación (FASTQ)
 ├── reference/        # Genoma y anotaciones

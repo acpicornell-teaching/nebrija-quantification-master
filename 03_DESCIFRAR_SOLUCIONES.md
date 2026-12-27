@@ -21,7 +21,7 @@ En Ubuntu o WSL2 también vale `sudo apt install git-crypt`.
 Es la carpeta que descargaste con `git clone` al instalar ([01_INSTALACION.md](01_INSTALACION.md), paso 4):
 
 ```bash
-cd ~/nebrija-quantification-master
+cd ~/rnaseq-quantification-practical
 git pull
 ```
 
@@ -29,8 +29,8 @@ Si no la tienes, o la bajaste como ZIP desde GitHub (así no sirve), descárgala
 
 ```bash
 cd ~
-git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
-cd nebrija-quantification-master
+git clone https://github.com/acpicornell-teaching/rnaseq-quantification-practical.git
+cd rnaseq-quantification-practical
 ```
 
 ## 3. Guarda la clave en un fichero

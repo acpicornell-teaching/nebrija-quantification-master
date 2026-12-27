@@ -119,11 +119,11 @@ bash Miniforge3-*.sh -b
 
 ```bash
 cd ~
-git clone https://github.com/acpicornell-teaching/nebrija-quantification-master.git
-cd nebrija-quantification-master
+git clone https://github.com/acpicornell-teaching/rnaseq-quantification-practical.git
+cd rnaseq-quantification-practical
 ```
 
-Esto crea la carpeta `nebrija-quantification-master` en tu carpeta personal, con la guía y los scripts, y te deja dentro de ella.
+Esto crea la carpeta `rnaseq-quantification-practical` en tu carpeta personal, con la guía y los scripts, y te deja dentro de ella.
 
 > En Mac, la primera vez que uses `git` el sistema te ofrecerá instalar las
 > herramientas de línea de comandos: acepta y repite el comando.
@@ -182,7 +182,7 @@ Si alguna empieza por `FAIL`, mira [Problemas comunes](#problemas-comunes).
 Cada vez que abras una terminal nueva, entra en la carpeta de la práctica y activa el entorno:
 
 ```bash
-cd ~/nebrija-quantification-master
+cd ~/rnaseq-quantification-practical
 mamba activate rnaseq
 ```
 
@@ -233,8 +233,8 @@ mamba env remove -n rnaseq
 Los archivos en `/mnt/c/` (disco de Windows) son más lentos. Si clonaste la práctica allí, cópiala a la carpeta personal de Ubuntu y trabaja desde ella:
 
 ```bash
-cp -r /mnt/c/Users/TU_USUARIO/nebrija-quantification-master ~/
-cd ~/nebrija-quantification-master
+cp -r /mnt/c/Users/TU_USUARIO/rnaseq-quantification-practical ~/
+cd ~/rnaseq-quantification-practical
 ```
 
 ### WSL: No tengo suficiente espacio en disco
