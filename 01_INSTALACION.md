@@ -249,12 +249,16 @@ Solo si el entorno no se instala en tu ordenador y [Problemas comunes](#problema
 Tendrás los mismos programas, en las mismas versiones, pero dentro de un contenedor de Docker.
 
 1. Instala [Docker Desktop](https://docs.docker.com/get-started/get-docker/) y ábrelo.
-2. Entra en la carpeta de la práctica y construye la imagen (unos minutos; ocupa 750 MB). Se hace una sola vez:
+2. Entra en la carpeta de la práctica y descarga la imagen (750 MB; en el disco ocupa unos 3 GB). Se hace una sola vez:
 
    ```bash
    cd ~/rnaseq-quantification-practical
-   docker build --platform linux/amd64 -t rnaseq-practical .
+   docker pull --platform linux/amd64 ghcr.io/acpicornell-teaching/rnaseq-quantification-practical
+   docker tag ghcr.io/acpicornell-teaching/rnaseq-quantification-practical rnaseq-practical
    ```
+
+   Si la descarga falla, puedes construirla tú en su lugar (unos minutos):
+   `docker build --platform linux/amd64 -t rnaseq-practical .`
 
 3. Comprueba que funciona. Deberías ver las siete líneas `ok` del paso 7:
 
