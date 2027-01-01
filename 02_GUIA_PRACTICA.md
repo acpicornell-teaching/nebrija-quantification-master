@@ -116,7 +116,6 @@ El genoma de referencia y las anotaciones provienen de Ensembl (Release 112).
 
 ```bash
 mamba activate rnaseq
-cd quantification
 
 # Ejecutar script de descarga
 bash scripts/01_download_reference.sh
