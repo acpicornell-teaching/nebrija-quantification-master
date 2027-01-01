@@ -241,3 +241,52 @@ cd ~/rnaseq-quantification-practical
 
 WSL usa el disco C: por defecto. Para mover a otro disco, consulta la [documentación de Microsoft](https://learn.microsoft.com/es-es/windows/wsl/disk-space).
 
+---
+
+## Plan B: usar Docker
+
+Solo si el entorno no se instala en tu ordenador y [Problemas comunes](#problemas-comunes) no lo arregla.
+Tendrás los mismos programas, en las mismas versiones, pero dentro de un contenedor de Docker.
+
+1. Instala [Docker Desktop](https://docs.docker.com/get-started/get-docker/) y ábrelo.
+2. Entra en la carpeta de la práctica y construye la imagen (unos minutos; ocupa 750 MB). Se hace una sola vez:
+
+   ```bash
+   cd ~/rnaseq-quantification-practical
+   docker build --platform linux/amd64 -t rnaseq-practical .
+   ```
+
+3. Comprueba que funciona. Deberías ver las siete líneas `ok` del paso 7:
+
+   ```bash
+   docker run --rm --platform linux/amd64 --user "$(id -u):$(id -g)" \
+       -v "$PWD":/practical rnaseq-practical bash tools/check_env.sh
+   ```
+
+Con Docker no hay entorno que activar. Al seguir la guía de la práctica cambian dos cosas.
+
+**En lugar de `mamba activate rnaseq`**, abre una terminal dentro del contenedor, siempre desde la carpeta de la práctica:
+
+```bash
+cd ~/rnaseq-quantification-practical
+docker run --rm -it --platform linux/amd64 --user "$(id -u):$(id -g)" \
+    -v "$PWD":/practical rnaseq-practical
+```
+
+La línea de la terminal pasa a empezar por `I have no name!@`: es lo esperado. Ahí dentro ya estás en la carpeta de
+la práctica y funcionan igual los programas de la guía (`fastqc`, `salmon`, `STAR`, `kallisto`...) y los scripts
+del 03 al 07. Para salir, escribe `exit`.
+
+**Las descargas se hacen fuera del contenedor**, en una terminal normal y sin activar nada:
+
+```bash
+cd ~/rnaseq-quantification-practical
+bash scripts/01_download_reference.sh
+bash scripts/02_download_sra.sh
+```
+
+También fuera se abren los informes HTML de FastQC (`open`, `xdg-open` o `explorer.exe`).
+
+Los datos y los resultados quedan en las carpetas de la práctica, igual que con la instalación normal.
+En un Mac con Apple Silicon va más lento: en total, más o menos el doble, y FastQC es el paso que más lo nota.
+
